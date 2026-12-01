@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: dim_user
+    columns:
+      - name: user_id
+        tests: [unique, not_null]
+
+  - name: dim_movie
+    columns:
+      - name: movie_id
+        tests: [unique, not_null]
+
+  - name: dim_date
+    columns:
+      - name: date_id
+        tests: [unique, not_null]
+
+  - name: dim_time
+    columns:
+      - name: time_id
+        tests: [unique, not_null]
+
+  - name: fact_rating
+    columns:
+      - name: rating_id
+        tests: [unique, not_null]
+      - name: user_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_user')
+                field: user_id
+      - name: movie_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_movie')
+                field: movie_id
